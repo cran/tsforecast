@@ -1470,7 +1470,7 @@ tsdecomp <- function(x, type = c("additive", "multiplicative"), trend.method = c
         season.nam <- rep(season.seq, length.out = length(x))
         season.d <- data.frame(list(Season = season.nam, Effect = sic))
         sc.effect <- aggregate(Effect ~ Season, data = season.d, FUN = mean)
-        sc.effect$Season <- season.seq
+        sc.effect$Season <- season.seq[1:nrow(sc.effect)]
         sc.effect$Effect <- if (type == "additive") {sc.effect$Effect - mean(sc.effect$Effect)} else {sc.effect$Effect / mean(sc.effect$Effect)}
         sc <- sc.effect$Effect[match(season.d$Season, sc.effect$Season)]
         ic <- if (type == "additive") {sic - sc} else {sic / sc}
